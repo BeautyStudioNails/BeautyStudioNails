@@ -2,7 +2,7 @@
 /* ===================== CONFIG: edit this block ===================== */
 const CONFIG={
  studioName:"BeautyStudioNails",
- whatsappNumber:"",          // digits with country code, e.g. "6281234567890". Leave empty to run the booking flow as a preview.
+ whatsappNumber:"62895630272922",          // digits with country code, e.g. "6281234567890". Leave empty to run the booking flow as a preview.
  instagram:"",email:"",      // optional footer links
  supabaseUrl:"",             // e.g. "https://xxxx.supabase.co"   (public project URL)
  supabaseAnonKey:"",         // the PUBLIC anon key only. NEVER put the service_role key in this file.

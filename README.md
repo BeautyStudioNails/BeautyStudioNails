@@ -8,7 +8,7 @@ Website statis (HTML + CSS + JavaScript, tanpa build step) yang siap diperiksa d
 |---|---|
 | Website utama, animasi GSAP, koleksi, proses, studio, signature, closing | Selesai |
 | Service Menu + daftar harga | Selesai (**harga & durasi masih placeholder**) |
-| Booking 5 langkah + pesan WhatsApp | Berfungsi sebagai **preview** sampai nomor WhatsApp diisi |
+| Booking 5 langkah + pesan WhatsApp | Terhubung ke nomor WhatsApp studio (`62895630272922`). Menghasilkan **permintaan reservasi**; belum terkonfirmasi sampai studio membalas |
 | Halaman Sign in (Customer / Admin), registrasi, lupa password | **Antarmuka selesai, mode PREVIEW**. Belum ada yang bisa login |
 | Dashboard Customer & Admin | **Preview dengan data demo** (berlabel). Bukan sesi login asli |
 | **Supabase** | **BELUM terhubung.** Skema SQL & kode integrasi sudah disiapkan, tetapi belum dijalankan/diuji |
@@ -61,7 +61,7 @@ Dependensi eksternal (CDN): Google Fonts (Cormorant Garamond, Manrope), GSAP 3.1
 
 ## Yang perlu Anda isi / ganti (semua di bagian atas `js/app.js`)
 
-- `CONFIG.whatsappNumber` — nomor WhatsApp studio (digit + kode negara, mis. `6281234567890`). Kosong = booking berjalan sebagai preview, tombol kirim nonaktif.
+- `CONFIG.whatsappNumber` — saat ini `62895630272922` (digit + kode negara). Jika dikosongkan, tombol kirim kembali nonaktif (mode preview).
 - `CONFIG.instagram`, `CONFIG.email` — tautan footer (opsional).
 - `MENU` — nama layanan, deskripsi, **harga, durasi** (semua placeholder). Setelah benar, ubah `pricesAreVerified:true`.
 - `CONFIG.slots`, `closedWeekdays`, `maxAdvanceDays` — jam preferensi (placeholder, bukan ketersediaan real-time).
