@@ -9,11 +9,11 @@ Website statis (HTML + CSS + JavaScript, tanpa build step) yang siap diperiksa d
 | Website utama, animasi GSAP, koleksi, proses, studio, signature, closing | Selesai |
 | Service Menu + daftar harga | Selesai (**harga & durasi masih placeholder**) |
 | Booking 5 langkah + pesan WhatsApp | Terhubung ke nomor WhatsApp studio (`62895630272922`). Menghasilkan **permintaan reservasi**; belum terkonfirmasi sampai studio membalas |
-| Halaman Sign in (Customer / Admin), registrasi, lupa password | **Antarmuka selesai, mode PREVIEW**. Belum ada yang bisa login |
+| Halaman Sign in (Customer / Admin), registrasi, lupa password | Antarmuka selesai. **Terhubung ke Supabase lewat konfigurasi, tetapi BELUM diuji terhadap proyek asli.** Mode preview hanya muncul jika URL/key Supabase kosong |
 | Dashboard Customer & Admin | **Preview dengan data demo** (berlabel). Bukan sesi login asli |
-| **Supabase** | **BELUM terhubung.** Skema SQL & kode integrasi sudah disiapkan, tetapi belum dijalankan/diuji |
+| **Supabase** | `CONFIG` sudah berisi URL proyek dan *publishable key*; migrasi 0001–0004 sudah Anda jalankan. Kode diuji dengan klien simulasi (23 pemeriksaan), **belum** diuji ke proyek Supabase sungguhan: login, registrasi, booking, admin belum terbukti berfungsi |
 
-Tidak ada akun asli, kredensial, atau rahasia di dalam project ini. Anon key / URL Supabase sengaja kosong.
+Hanya *publishable key* (publik by design) yang ada di `js/app.js`. Tidak ada secret key, service role key, atau password di dalam project ini. Akun admin belum dibuat/dipromosikan (lihat langkah di bawah).
 Belum diuji di browser sungguhan oleh pembuat; lakukan pemeriksaan visual sebelum publish (lihat Checklist).
 
 ## Cara menjalankan secara lokal
@@ -65,14 +65,14 @@ Dependensi eksternal (CDN): Google Fonts (Cormorant Garamond, Manrope), GSAP 3.1
 - `CONFIG.instagram`, `CONFIG.email` — tautan footer (opsional).
 - `MENU` — nama layanan, deskripsi, **harga, durasi** (semua placeholder). Setelah benar, ubah `pricesAreVerified:true`.
 - `CONFIG.slots`, `closedWeekdays`, `maxAdvanceDays` — jam preferensi (placeholder, bukan ketersediaan real-time).
-- `CONFIG.supabaseUrl` / `CONFIG.supabaseAnonKey` — **hanya** URL proyek dan **anon (public) key**. JANGAN pernah memasukkan *service role key*.
+- `CONFIG.supabaseUrl` / `CONFIG.supabaseAnonKey` — sudah terisi URL proyek dan *publishable key*. JANGAN pernah memasukkan *secret* atau *service role key*. Kosongkan keduanya untuk kembali ke mode preview.
 
-## Menghubungkan Supabase (nanti)
+## Menyelesaikan koneksi Supabase (langkah yang tersisa)
 
 1. Buat/buka proyek Supabase; Authentication → Email → biarkan *Confirm email* aktif.
 2. SQL Editor: jalankan `supabase/migrations/0001` → `0004` berurutan.
 3. Authentication → URL Configuration: isi Site URL dengan alamat GitHub Pages Anda.
-4. Isi `supabaseUrl` dan `supabaseAnonKey` di `js/app.js`.
+4. `supabaseUrl` dan `supabaseAnonKey` di `js/app.js` sudah terisi (URL proyek + publishable key). Jika koneksi ditolak (mis. error 401 *Invalid API key*), coba naikkan versi `supabase-js` di `index.html` ke versi terbaru yang stabil.
 5. Undang `admin@beautystudionails.com` lewat dashboard, lalu jalankan `supabase/admin_setup.sql`.
 6. Uji akses sebagai customer dan admin (daftar uji ada di `supabase/README.md`) sebelum publik.
 
